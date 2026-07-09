@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Absensi PKL ISTN (Static View)</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- SweetAlert2 CSS & JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .form-header {
+            background: #212529;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .form-header span { color: #f1c40f; font-weight: bold; }
+        .form-body { padding: 40px; }
+        .btn-submit {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #27ae60, #219653);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6 form-container opacity-0 id-form-box animate__animated">
+                <div class="form-header">
+                    <h3 class="fw-bold mb-1"><i class="fa-solid fa-pen-to-square me-2"></i>Absensi PKL <span>ISTN</span></h3>
+                    <p class="mb-0 text-muted small" style="color: #a0aec0 !important;">Silahkan isi data absensi harian dengan benar.</p>
+                </div>
+                <div class="form-body">
+                    <form id="formAbsen">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary">NIS Siswa</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-id-card"></i></span>
+                                <input type="text" name="nis" class="form-control" placeholder="Contoh: 2026001" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary">Nama Lengkap Siswa</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" name="nama" class="form-control" placeholder="Nama Lengkap" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary">Tanggal</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-calendar-days"></i></span>
+                                <input type="date" name="tanggal" class="form-control" value="2023-10-27" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label fw-semibold text-secondary">Jam Masuk</label>
+                                <input type="time" name="jam_masuk" id="jam_masuk" class="form-control" value="07:30" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-semibold text-secondary">Jam Pulang</label>
+                                <input type="time" name="jam_pulang" class="form-control" value="16:00" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary">Keterangan</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check p-3 border rounded w-50 text-center position-relative bg-light">
+                                    <input class="form-check-input ms-0 me-2" type="radio" name="keterangan" id="ket1" value="Tepat Waktu" checked>
+                                    <label class="form-check-label fw-bold text-success" for="ket1">Tepat Waktu</label>
+                                </div>
+                                <div class="form-check p-3 border rounded w-50 text-center position-relative bg-light">
+                                    <input class="form-check-input ms-0 me-2" type="radio" name="keterangan" id="ket2" value="Terlambat">
+                                    <label class="form-check-label fw-bold text-warning" for="ket2">Terlambat</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-submit py-2.5 rounded-pill shadow-sm"><i class="fa-solid fa-paper-plane me-2"></i>Kirim Absensi</button>
+                            <a href="#" class="btn btn-light text-secondary py-2.5 rounded-pill border"><i class="fa-solid fa-arrow-left me-2"></i>Kembali ke Dashboard</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Static simulation of login status
+        const isLoggedIn = false;
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if (!isLoggedIn) {
+                // Tampilkan Modal Dialog Login Statis via SweetAlert2
+                Swal.fire({
+                    title: 'Akses Terbatas',
+                    text: 'Silakan login menggunakan akun admin statis.',
+                    icon: 'lock',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    confirmButtonText: 'Login',
+                    confirmButtonColor: '#212529',
+                    html: `
+                        <input type="text" id="swal-input1" class="swal2-input" placeholder="Username">
+                        <input type="password" id="swal-input2" class="swal2-input" placeholder="Password">
+                    `,
+                    preConfirm: () => {
+                        const username = document.getElementById('swal-input1').value;
+                        const password = document.getElementById('swal-input2').value;
+                        if (!username || !password) {
+                            Swal.showValidationMessage('Username dan Password wajib diisi!');
+                            return false;
+                        }
+                        return { username: username, password: password };
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Static simulation of login process
+                        if (result.value.username === 'admin' && result.value.password === 'admin') {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Login Berhasil',
+                                text: 'Selamat datang di Sistem Absensi!',
+                                timer: 1500,
+                                showConfirmButton: false
+                            }).then(() => {
+                                showForm();
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Login Gagal',
+                                text: 'Username atau Password salah.',
+                                allowOutsideClick: false
+                            }).then(() => {
+                                window.location.reload();
+                            });
+                        }
+                    }
+                });
+            } else {
+                showForm();
+            }
+            
+            // Auto Trigger status Keterangan (Tepat waktu/Terlambat) berdasarkan Jam Masuk
+            document.getElementById('jam_masuk').addEventListener('change', function() {
+                const time = this.value;
+                if(time > "08:00") {
+                    document.getElementById('ket2').checked = true;
+                } else {
+                    document.getElementById('ket1').checked = true;
+                }
+            });
+        });
+
+        function showForm() {
+            const formBox = document.querySelector('.id-form-box');
+            formBox.classList.remove('opacity-0');
+            formBox.classList.add('animate__fadeInUp');
+        }
+
+        // Handle Submit form Absensi
+        document.getElementById('formAbsen').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Static simulation of submission
+            Swal.fire({
+                icon: 'success',
+                title: 'Absen Berhasil Dicatat!',
+                text: 'Data statistik di dashboard otomatis bertambah (disimulasikan).',
+                showCancelButton: true,
+                confirmButtonText: 'Lihat Dashboard',
+                cancelButtonText: 'Absen Lagi',
+                confirmButtonColor: '#27ae60',
+                cancelButtonColor: '#6c757d'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Simulation: redirect to dashboard
+                    Swal.fire('Redirecting to dashboard...');
+                } else {
+                    document.getElementById('formAbsen').reset();
+                    document.getElementById('jam_masuk').value = "07:30";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
